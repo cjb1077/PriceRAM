@@ -27,9 +27,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const user = Parse.User.current()
       if (user) {
         setCurrentUser({
-          id: user.id,
+          id: user.id || '',
           email: user.getEmail() || '',
-          username: user.getUsername()
+          username: user.getUsername() || undefined
         })
       }
       setLoading(false)
@@ -42,9 +42,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const user = Parse.User.current()
     if (user) {
       setCurrentUser({
-        id: user.id,
+        id: user.id || '',
         email: user.getEmail() || '',
-        username: user.getUsername()
+        username: user.getUsername() || undefined
       })
     }
   }
@@ -56,9 +56,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     user.set('password', password)
     await user.signUp()
     setCurrentUser({
-      id: user.id,
+      id: user.id || '',
       email: user.getEmail() || '',
-      username: user.getUsername()
+      username: user.getUsername() || undefined
     })
   }
 

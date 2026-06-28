@@ -23,7 +23,7 @@ export const Sparkline = ({ data, color = '#D08B6A', height = 40 }: SparklinePro
         <Tooltip
           contentStyle={{ background: '#1A2229', border: '1px solid #2C3E50', borderRadius: 6, fontSize: 12 }}
           labelFormatter={() => ''}
-          formatter={(val: number) => [`$${val.toLocaleString()}`, '']}
+          formatter={(val) => [`$${Number(val).toLocaleString()}`, '']}
         />
       </LineChart>
     </ResponsiveContainer>

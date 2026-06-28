@@ -264,7 +264,7 @@ export const ComponentDetailPage = () => {
                 <Tooltip
                   contentStyle={{ background: '#1A2229', border: '1px solid #2C3E50', borderRadius: 6 }}
                   labelFormatter={(label) => label}
-                  formatter={(value: number, name: string) => [`$${value.toLocaleString()}`, name === 'new' ? 'New' : 'Used']}
+                  formatter={(value, name) => [`$${Number(value).toLocaleString()}`, name === 'new' ? 'New' : 'Used']}
                 />
                 <Line type="monotone" dataKey="new" stroke="#D08B6A" strokeWidth={2} dot={false} name="new" />
                 <Line type="monotone" dataKey="used" stroke="#4ade80" strokeWidth={2} dot={false} name="used" />
