@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390">
+<title>Mockup F — Mobile</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+body { font-size: 13px; }
+nav { padding: 10px 16px; gap: 10px; }
+.nav-logo { font-size: 14px; }
+.hamburger { margin-left:auto; background:none; border:1px solid var(--border); border-radius:6px; color:var(--text); padding:5px 9px; font-size:16px; cursor:pointer; }
+.filter-bar { padding: 10px 16px; gap: 8px; }
+.pill { font-size: 11px; padding: 3px 11px; }
+.page { padding: 16px; }
+.section-title { font-size: 14px; }
+.movers-strip { flex-direction: column; gap: 10px; }
+.grid-3 { grid-template-columns: 1fr; }
+.card-name { font-size: 13px; }
+.price-new { font-size: 16px; }
+.price-used { font-size: 13px; }
+.swipe-hint { font-size:11px; color:var(--muted); text-align:center; margin-top:4px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">WorkstationTracker</div>
+  <button class="hamburger">☰</button>
+</nav>
+
+<div class="filter-bar">
+  <button class="pill">CPU</button>
+  <button class="pill active">GPU N</button>
+  <button class="pill">GPU A</button>
+  <button class="pill">RAM</button>
+  <button class="pill">SSD</button>
+  <button class="pill">Mobo</button>
+</div>
+
+<div class="page">
+
+  <div class="section-header"><span class="section-title">TOP MOVERS</span></div>
+  <div class="movers-strip" style="flex-direction:row;overflow-x:auto;padding-bottom:4px">
+    <div class="mover-card" style="min-width:220px">
+      <div class="mover-name">RTX 5090 32GB</div>
+      <div style="display:flex;gap:8px;align-items:baseline">
+        <span class="mover-price">$2,149</span>
+        <span class="badge up">+8.2%</span>
+      </div>
+      <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" style="height:28px">
+        <polyline points="0,26 20,20 40,15 60,11 80,7 100,3"
+          fill="none" stroke="#3B82F6" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="mover-card" style="min-width:220px">
+      <div class="mover-name">Core Ultra 9 285K</div>
+      <div style="display:flex;gap:8px;align-items:baseline">
+        <span class="mover-price">$589</span>
+        <span class="badge down">-3.1%</span>
+      </div>
+      <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" style="height:28px">
+        <polyline points="0,4 20,8 40,12 60,16 80,20 100,26"
+          fill="none" stroke="#3B82F6" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+  <div class="swipe-hint">← swipe →</div>
+
+  <div style="height:20px"></div>
+
+  <div class="section-header">
+    <span class="section-title">Nvidia GPUs</span>
+    <span class="view-all">View All →</span>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-name">RTX 5090 32GB</div>
+      <div class="price-row"><span class="label">NEW</span><span class="price-new">$2,149</span><span class="badge up">+8.2%</span></div>
+      <div class="price-row"><span class="label">USED</span><span class="price-used">$1,899</span></div>
+      <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" style="height:28px">
+        <polyline points="0,26 20,20 40,15 60,11 80,7 100,3"
+          fill="none" stroke="#3B82F6" stroke-width="2"/>
+        <polyline points="0,28 20,24 40,20 60,17 80,13 100,9"
+          fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4 2"/>
+      </svg>
+    </div>
+    <div class="card">
+      <div class="card-name">RTX 5080 16GB</div>
+      <div class="price-row"><span class="label">NEW</span><span class="price-new">$999</span><span class="badge up">+1.4%</span></div>
+      <div class="price-row"><span class="label">USED</span><span class="price-used">$849</span></div>
+      <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" style="height:28px">
+        <polyline points="0,22 20,19 40,17 60,14 80,11 100,8"
+          fill="none" stroke="#3B82F6" stroke-width="2"/>
+        <polyline points="0,26 20,23 40,21 60,19 80,16 100,14"
+          fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4 2"/>
+      </svg>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

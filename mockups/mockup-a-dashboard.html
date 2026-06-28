@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Mockup A — Dashboard</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">WorkstationTracker</div>
+  <div class="nav-search">🔍 Search components...</div>
+  <button class="nav-user primary">Login</button>
+</nav>
+
+<div class="filter-bar">
+  <button class="pill active">All</button>
+  <button class="pill">CPU</button>
+  <button class="pill">GPU Nvidia</button>
+  <button class="pill">GPU Arc</button>
+  <button class="pill">GPU Other</button>
+  <button class="pill">RAM</button>
+  <button class="pill">SSD</button>
+  <button class="pill">Motherboard</button>
+</div>
+
+<div class="page">
+
+  <!-- TOP MOVERS -->
+  <div class="section-header"><span class="section-title">TOP MOVERS — last 7 days</span></div>
+  <div class="movers-strip">
+    <div class="mover-card">
+      <div class="mover-name">RTX 5090 32GB</div>
+      <div style="display:flex;gap:10px;align-items:baseline">
+        <span class="mover-price">$2,149</span>
+        <span class="badge up">+8.2%</span>
+      </div>
+      <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none">
+        <polyline points="0,32 15,28 30,24 45,18 60,14 75,10 90,6 105,5 120,3"
+          fill="none" stroke="#3B82F6" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="mover-card">
+      <div class="mover-name">Core Ultra 9 285K</div>
+      <div style="display:flex;gap:10px;align-items:baseline">
+        <span class="mover-price">$589</span>
+        <span class="badge down">-3.1%</span>
+      </div>
+      <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none">
+        <polyline points="0,4 15,6 30,8 45,10 60,12 75,16 90,20 105,24 120,28"
+          fill="none" stroke="#3B82F6" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="mover-card">
+      <div class="mover-name">Arc B580 16GB</div>
+      <div style="display:flex;gap:10px;align-items:baseline">
+        <span class="mover-price">$249</span>
+        <span class="badge up">+2.4%</span>
+      </div>
+      <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none">
+        <polyline points="0,20 15,18 30,16 45,14 60,12 75,10 90,7 105,5 120,3"
+          fill="none" stroke="#3B82F6" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- NVIDIA GPUs -->
+  <div class="section-header">
+    <span class="section-title">Nvidia GPUs (16GB+)</span>
+    <span class="view-all">View All →</span>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-name">RTX 5090 32GB</div>
+      <div class="price-row"><span class="label">NEW</span><span class="price-new">$2,149</span><span class="badge up">+8.2%</span></div>
+      <div class="price-row"><span class="label">USED</span><span class="price-used">$1,899</span></div>
+      <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none">
+        <polyline points="0,32 20,26 40,20 60,15 80,10 100,6 120,3"
+          fill="none" stroke="#3B82F6" stroke-width="2"/>
+        <polyline points="0,34 20,30 40,26 60,22 80,18 100,14 120,10"
+          fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4 2"/>
+      </svg>
+    </div>
+    <div class="card">
+      <div class="card-name">RTX 5080 16GB</div>
+      <div class="price-row"><span class="label">NEW</span><span class="price-new">$999</span><span class="badge up">+1.4%</span></div>
+      <div class="price-row"><span class="label">USED</span><span class="price-used">$849</span></div>
+      <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none">
+        <polyline points="0,28 20,24 40,22 60,18 80,14 100,11 120,8"
+          fill="none" stroke="#3B82F6" stroke-width="2"/>
+        <polyline points="0,32 20,28 40,26 60,22 80,19 100,16 120,14"
+          fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4 2"/>
+      </svg>
+    </div>
+    <div class="card">
+      <div class="card-name">RTX 4090 24GB</div>
+      <div class="price-row"><span class="label">NEW</span><span class="price-new">$1,599</span><span class="badge down">-2.1%</span></div>
+      <div class="price-row"><span class="label">USED</span><span class="price-used">$1,249</span></div>
+      <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none">
+        <polyline points="0,5 20,8 40,10 60,14 80,18 100,22 120,26"
+          fill="none" stroke="#3B82F6" stroke-width="2"/>
+        <polyline points="0,10 20,13 40,16 60,20 80,24 100,28 120,32"
+          fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4 2"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- INTEL CPUs -->
+  <div class="section-header">
+    <span class="section-title">Intel Ultra CPUs</span>
+    <span class="view-all">View All →</span>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-name">Core Ultra 9 285K</div>
+      <div class="price-row"><span class="label">NEW</span><span class="price-new">$589</span><span class="badge down">-3.1%</span></div>
+      <div class="price-row"><span class="label">USED</span><span class="price-used">$499</span></div>
+      <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none">
+        <polyline points="0,5 20,8 40,12 60,16 80,20 100,24 120,28"
+          fill="none" stroke="#3B82F6" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="card">
+      <div class="card-name">Core Ultra 7 265K</div>
+      <div class="price-row"><span class="label">NEW</span><span class="price-new">$394</span><span class="badge up">+0.8%</span></div>
+      <div class="price-row"><span class="label">USED</span><span class="price-used">$339</span></div>
+      <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none">
+        <polyline points="0,20 20,18 40,16 60,14 80,12 100,9 120,6"
+          fill="none" stroke="#3B82F6" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="card">
+      <div class="card-name">Core Ultra 5 245K</div>
+      <div class="price-row"><span class="label">NEW</span><span class="price-new">$309</span><span class="badge up">+1.2%</span></div>
+      <div class="price-row"><span class="label">USED</span><span class="price-used">$259</span></div>
+      <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none">
+        <polyline points="0,22 20,20 40,18 60,15 80,12 100,10 120,8"
+          fill="none" stroke="#3B82F6" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- INTEL ARC -->
+  <div class="section-header">
+    <span class="section-title">Intel Arc GPUs (16GB+)</span>
+    <span class="view-all">View All →</span>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-name">Arc B580 16GB</div>
+      <div class="price-row"><span class="label">NEW</span><span class="price-new">$249</span><span class="badge up">+2.4%</span></div>
+      <div class="price-row"><span class="label">USED</span><span class="price-used">$199</span></div>
+      <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none">
+        <polyline points="0,20 20,17 40,15 60,12 80,10 100,7 120,4"
+          fill="none" stroke="#3B82F6" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="card">
+      <div class="card-name">Arc A770 16GB</div>
+      <div class="price-row"><span class="label">NEW</span><span class="price-new">$179</span><span class="badge down">-1.0%</span></div>
+      <div class="price-row"><span class="label">USED</span><span class="price-used">$139</span></div>
+      <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none">
+        <polyline points="0,6 20,9 40,12 60,15 80,19 100,23 120,28"
+          fill="none" stroke="#3B82F6" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="card" style="border-style:dashed;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;">
+      + 2 more categories below
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

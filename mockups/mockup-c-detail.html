@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Mockup C — Component Detail</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.back-link { font-size:13px; color:var(--muted); padding:14px 24px; display:block; }
+.back-link span { color:var(--blue); }
+.hero { display:flex; gap:20px; align-items:flex-start; padding:0 24px 24px; }
+.hero-thumb { width:120px; height:90px; background:var(--border); border-radius:8px; flex-shrink:0; display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted); }
+.hero-info { flex:1; }
+.hero-name { font-size:22px; font-weight:700; margin-bottom:4px; }
+.hero-sub { font-size:13px; color:var(--muted); margin-bottom:10px; }
+.tag { display:inline-block; font-size:11px; border:1px solid var(--border); border-radius:4px; padding:2px 8px; color:var(--muted); margin:0 4px 4px 0; }
+.hero-prices { display:flex; gap:24px; margin-top:14px; align-items:baseline; }
+.big-new { font-size:28px; font-weight:800; color:var(--blue); }
+.big-used { font-size:20px; font-weight:700; color:var(--amber); }
+.watch-btn { margin-left:auto; align-self:flex-start; background:var(--blue); border:none; border-radius:var(--radius); padding:8px 18px; color:#fff; font-size:13px; font-weight:600; cursor:pointer; }
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding:0 24px 24px; }
+.panel-title { font-size:13px; font-weight:600; color:var(--muted); margin-bottom:12px; text-transform:uppercase; letter-spacing:.05em; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">WorkstationTracker</div>
+  <div class="nav-search">Search...</div>
+  <button class="nav-user">Logan ▾</button>
+</nav>
+
+<a class="back-link">← Back to <span>GPU Nvidia</span></a>
+
+<div class="hero">
+  <div class="hero-thumb">img</div>
+  <div class="hero-info">
+    <div class="hero-name">RTX 5090 32GB GDDR7</div>
+    <div class="hero-sub">Nvidia · GPU · PCIe 5.0 x16</div>
+    <div>
+      <span class="tag">AI</span>
+      <span class="tag">CUDA</span>
+      <span class="tag">PCIe 5.0</span>
+      <span class="tag">Blackwell</span>
+      <span class="tag">16GB+</span>
+    </div>
+    <div class="hero-prices">
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:2px">NEW PRICE</div>
+        <div class="big-new">$2,149</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:2px">USED PRICE</div>
+        <div class="big-used">$1,899</div>
+      </div>
+      <div style="align-self:flex-end"><span class="badge up" style="font-size:13px">+8.2% (7d)</span></div>
+    </div>
+  </div>
+  <button class="watch-btn">★ Watching</button>
+</div>
+
+<!-- PRICE CHART -->
+<div style="padding:0 24px 20px">
+  <div class="chart-wrap">
+    <div class="chart-title">
+      <span>Price History</span>
+      <div class="date-tabs">
+        <button class="date-tab">7d</button>
+        <button class="date-tab">30d</button>
+        <button class="date-tab active">90d</button>
+      </div>
+    </div>
+    <svg viewBox="0 0 900 200" width="100%" height="200" preserveAspectRatio="none">
+      <!-- Y-axis labels -->
+      <text x="10" y="20" fill="#94A3B8" font-size="11">$2,400</text>
+      <text x="10" y="60" fill="#94A3B8" font-size="11">$2,200</text>
+      <text x="10" y="100" fill="#94A3B8" font-size="11">$2,000</text>
+      <text x="10" y="140" fill="#94A3B8" font-size="11">$1,800</text>
+      <text x="10" y="180" fill="#94A3B8" font-size="11">$1,600</text>
+      <!-- Grid lines -->
+      <line x1="60" y1="15"  x2="900" y2="15"  stroke="#334155" stroke-width="1"/>
+      <line x1="60" y1="55"  x2="900" y2="55"  stroke="#334155" stroke-width="1"/>
+      <line x1="60" y1="95"  x2="900" y2="95"  stroke="#334155" stroke-width="1"/>
+      <line x1="60" y1="135" x2="900" y2="135" stroke="#334155" stroke-width="1"/>
+      <line x1="60" y1="175" x2="900" y2="175" stroke="#334155" stroke-width="1"/>
+      <!-- NEW price line (blue) -->
+      <polyline
+        points="60,130 130,120 200,115 270,108 340,100 410,92 480,88 550,82 620,75 690,70 760,65 830,60 900,55"
+        fill="none" stroke="#3B82F6" stroke-width="2.5"/>
+      <!-- USED price line (amber dashed) -->
+      <polyline
+        points="60,160 130,155 200,150 270,148 340,144 410,140 480,137 550,133 620,128 690,124 760,118 830,114 900,110"
+        fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 3"/>
+      <!-- X-axis labels -->
+      <text x="60"  y="196" fill="#94A3B8" font-size="11" text-anchor="middle">Jan</text>
+      <text x="200" y="196" fill="#94A3B8" font-size="11" text-anchor="middle">Feb</text>
+      <text x="340" y="196" fill="#94A3B8" font-size="11" text-anchor="middle">Mar</text>
+      <text x="480" y="196" fill="#94A3B8" font-size="11" text-anchor="middle">Apr</text>
+      <text x="620" y="196" fill="#94A3B8" font-size="11" text-anchor="middle">May</text>
+      <text x="760" y="196" fill="#94A3B8" font-size="11" text-anchor="middle">Jun</text>
+      <text x="900" y="196" fill="#94A3B8" font-size="11" text-anchor="middle">Jul</text>
+    </svg>
+    <!-- Legend -->
+    <div style="display:flex;gap:20px;margin-top:8px;font-size:12px;color:var(--muted)">
+      <span><svg width="24" height="10" style="vertical-align:middle"><line x1="0" y1="5" x2="24" y2="5" stroke="#3B82F6" stroke-width="2.5"/></svg> New Price</span>
+      <span><svg width="24" height="10" style="vertical-align:middle"><line x1="0" y1="5" x2="24" y2="5" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5 3"/></svg> Used Price</span>
+    </div>
+  </div>
+</div>
+
+<!-- SPECS + COMPAT -->
+<div class="two-col">
+  <div>
+    <div class="panel-title">Specifications</div>
+    <div class="card">
+      <table class="spec-table">
+        <tr><td>GPU Memory</td><td>32 GB GDDR7</td></tr>
+        <tr><td>Mem Bandwidth</td><td>1,792 GB/s</td></tr>
+        <tr><td>CUDA Cores</td><td>21,760</td></tr>
+        <tr><td>Architecture</td><td>Blackwell</td></tr>
+        <tr><td>TDP</td><td>600 W</td></tr>
+        <tr><td>PCIe Generation</td><td>5.0</td></tr>
+        <tr><td>Release Date</td><td>Jan 2025</td></tr>
+      </table>
+    </div>
+  </div>
+  <div>
+    <div class="panel-title">Compatibility</div>
+    <div class="card">
+      <table class="spec-table">
+        <tr><td>Slot</td><td>PCIe 5.0 x16</td></tr>
+        <tr><td>Power</td><td>600 W TDP · 16-pin</td></tr>
+        <tr><td>Form Factor</td><td>Dual / Triple slot</td></tr>
+      </table>
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:6px">
+        <span class="compat-badge compat-ok">✓ Works with Z890 boards</span>
+        <span class="compat-badge compat-ok">✓ Works with X870E boards</span>
+        <span class="compat-badge compat-warn">⚠ Requires 850 W+ PSU</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
