@@ -139,8 +139,7 @@ Parse.Cloud.define('addToWatchlist', async (request) => {
   if (!componentId) throw new Error('componentId is required');
 
   const Watchlist = Parse.Object.extend('Watchlist');
-  const Component = Parse.Object.extend('Component');
-  const component = Parse.Object.createWithoutData('Component', componentId);
+  const component = Parse.Object.fromJSON({ __type: 'Pointer', className: 'Component', objectId: componentId });
 
   // Check if already in watchlist
   const query = new Parse.Query(Watchlist);
@@ -166,8 +165,7 @@ Parse.Cloud.define('removeFromWatchlist', async (request) => {
   if (!componentId) throw new Error('componentId is required');
 
   const Watchlist = Parse.Object.extend('Watchlist');
-  const Component = Parse.Object.extend('Component');
-  const component = Parse.Object.createWithoutData('Component', componentId);
+  const component = Parse.Object.fromJSON({ __type: 'Pointer', className: 'Component', objectId: componentId });
 
   const query = new Parse.Query(Watchlist);
   query.equalTo('user', user);
@@ -187,7 +185,7 @@ Parse.Cloud.define('setAlertThreshold', async (request) => {
   if (!componentId) throw new Error('componentId is required');
 
   const Watchlist = Parse.Object.extend('Watchlist');
-  const component = Parse.Object.createWithoutData('Component', componentId);
+  const component = Parse.Object.fromJSON({ __type: 'Pointer', className: 'Component', objectId: componentId });
 
   const query = new Parse.Query(Watchlist);
   query.equalTo('user', user);
@@ -229,7 +227,7 @@ Parse.Cloud.define('getWatchlist', async (request) => {
   for (const c of components) {
     const obj = c;
     const snapQuery = new Parse.Query(PriceSnapshot);
-    snapQuery.equalTo('component', Parse.Object.createWithoutData('Component', c.objectId));
+    snapQuery.equalTo('component', Parse.Object.fromJSON({ __type: 'Pointer', className: 'Component', objectId: c.objectId }));
     snapQuery.descending('date');
     snapQuery.limit(90);
     const snaps = await snapQuery.find({ useMasterKey: true });
@@ -295,7 +293,7 @@ Parse.Cloud.define('getPriceHistory', async (request) => {
   snapshotQuery.limit(days);
 
   const snapshots = await snapshotQuery.find({ useMasterKey: true });
-  return snapshots.map(s => s.toJSON());
+  return snapshots.reverse().map(s => s.toJSON());
 });
 
 // ── Query: Get latest prices for all components ───────────────────────────────

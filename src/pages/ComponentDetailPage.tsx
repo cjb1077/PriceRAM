@@ -57,13 +57,19 @@ export const ComponentDetailPage = () => {
       if (!id) return
 
       try {
-        // Fetch component details
-        const comps = await Parse.Cloud.run('getComponents')
+        // Fetch component details + watchlist status in parallel
+        const [comps, watchlist] = await Promise.all([
+          Parse.Cloud.run('getComponents'),
+          currentUser ? Parse.Cloud.run('getWatchlist').catch(() => []) : Promise.resolve([]),
+        ])
         const comp = comps.find((c: Record<string, unknown>) => c.objectId === id)
         if (!comp) {
           setError('Component not found')
           return
         }
+
+        const alreadyWatched = watchlist.some((w: Record<string, unknown>) => w.objectId === id)
+        setWatchlisted(alreadyWatched)
 
         // Fetch price history
         const history = await Parse.Cloud.run('getPriceHistory', { componentId: id, days })
@@ -88,7 +94,7 @@ export const ComponentDetailPage = () => {
       }
     }
     fetchDetails()
-  }, [id])
+  }, [id, currentUser])
 
   useEffect(() => {
     if (!id || loading) return
@@ -104,7 +110,7 @@ export const ComponentDetailPage = () => {
       }
     }
     refetchHistory()
-  }, [days])
+  }, [id, days])
 
   const chartData = priceHistory.map(p => ({
     date: new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),

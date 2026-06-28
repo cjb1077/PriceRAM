@@ -150,8 +150,8 @@ export const WatchlistPage = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {items.map(c => {
             const last30 = c.priceHistory.slice(-30)
-            const delta = c.priceHistory.length >= 2
-              ? ((c.priceHistory[c.priceHistory.length - 1] - c.priceHistory[0]) / c.priceHistory[0]) * 100
+            const delta = c.priceHistory.length >= 8
+              ? ((c.priceHistory[c.priceHistory.length - 1] - c.priceHistory[c.priceHistory.length - 8]) / c.priceHistory[c.priceHistory.length - 8]) * 100
               : null
             const isDown = delta !== null && delta < 0
             return (
